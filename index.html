@@ -463,9 +463,41 @@
         <h3 style="margin-top:14px;font-size:1rem">History</h3>
         <ul class="events">${events}</ul>
         <p class="hint">Last updated: ${escapeHtml(fmtTime(s.updated))}</p>
-        ${s.shipper || s.receiver ? '<button type="button" class="btn btn-navy" id="print-receipt">Print receipt</button>' : ''}`;
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          ${s.shipper || s.receiver ? '<button type="button" class="btn btn-navy" id="print-receipt">Print receipt</button>' : ''}
+          ${s.quote ? '<button type="button" class="btn btn-gold" id="print-quote">Print quotation</button>' : ''}
+        </div>`;
       const btn = document.getElementById('print-receipt');
       if (btn) btn.addEventListener('click', () => printReceipt(s));
+      const qbtn = document.getElementById('print-quote');
+      if (qbtn) qbtn.addEventListener('click', () => printQuote(s));
+    }
+
+    function printQuote(s) {
+      const q = s.quote;
+      let box = document.getElementById('receipt');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'receipt';
+        document.body.appendChild(box);
+      }
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid #0d1b34;padding-bottom:10px">
+          <svg width="44" height="44" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#0d1b34"/><path d="M13 3 L23 22 H18.8 L13 10.6 L7.2 22 H3 Z" fill="#f5b700"/></svg>
+          <div><h2 style="margin:0">Apex Global Shipping &amp; Logistics</h2><div>Air freight · Ocean freight · USA door-to-door delivery</div></div>
+        </div>
+        <p><strong>Quotation</strong> · Tracking number: ${escapeHtml(s.tracking_number)}</p>
+        <table class="receipt-table" style="width:100%;border-collapse:collapse">
+          <tr><td><strong>Customer</strong></td><td>${escapeHtml(s.shipper || '-')}</td></tr>
+          <tr><td><strong>Service</strong></td><td>${escapeHtml(s.service)}</td></tr>
+          <tr><td><strong>From</strong></td><td>${escapeHtml(s.origin)}</td></tr>
+          <tr><td><strong>To</strong></td><td>${escapeHtml(s.destination)}</td></tr>
+          <tr><td><strong>Quoted amount</strong></td><td><strong>${escapeHtml(q.currency)} ${escapeHtml(q.amount)}</strong></td></tr>
+        </table>
+        <p><strong>Payment is required before this shipment is sent.</strong></p>
+        <p>To pay or ask questions, email ${escapeHtml(q.contact || 'Apexgloballogistics@proton.me')} and quote the tracking number above.</p>
+        <p style="font-size:0.85rem">This quotation is an estimate based on the details above. Prices may change if the shipment details change.</p>`;
+      window.print();
     }
 
     function printReceipt(s) {

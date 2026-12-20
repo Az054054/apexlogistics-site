@@ -219,6 +219,11 @@ window.SHIPMENTS = [
         "location": "Hamburg, Germany",
         "note": "Awaiting payment"
       }
-    ]
+    ],
+    "quote": {
+      "amount": "13,500",
+      "currency": "USD",
+      "contact": "Apexgloballogistics@proton.me"
+    }
   }
 ];
