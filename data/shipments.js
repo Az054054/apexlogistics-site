@@ -221,9 +221,42 @@ window.SHIPMENTS = [
       }
     ],
     "quote": {
-      "amount": "13,500",
+      "customer": "Sarah Moreland",
+      "goods": "Gold bars",
+      "weight": "120 kg",
       "currency": "USD",
-      "contact": "Apexgloballogistics@proton.me"
+      "items": [
+        {
+          "description": "Air freight, 120 kg chargeable weight (Hamburg to New Hampshire)",
+          "amount": "9000.00"
+        },
+        {
+          "description": "Fuel surcharge",
+          "amount": "900.00"
+        },
+        {
+          "description": "Secure handling and screening for high-value goods",
+          "amount": "1400.00"
+        },
+        {
+          "description": "Cargo insurance on declared value",
+          "amount": "900.00"
+        },
+        {
+          "description": "Export clearance, Germany",
+          "amount": "350.00"
+        },
+        {
+          "description": "Import customs clearance and documentation, USA",
+          "amount": "450.00"
+        },
+        {
+          "description": "Pickup in Hamburg and delivery to address in New Hampshire",
+          "amount": "500.00"
+        }
+      ],
+      "contact": "Apexgloballogistics@proton.me",
+      "payment_terms": "Our team sends payment details on request."
     }
   }
 ];
