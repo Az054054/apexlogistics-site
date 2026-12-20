@@ -199,5 +199,26 @@ window.SHIPMENTS = [
         "note": "On the way"
       }
     ]
+  },
+  {
+    "tracking_number": "SHP-48971",
+    "service": "Air freight",
+    "origin": "Hamburg, Germany",
+    "destination": "New Hampshire, USA",
+    "status": "Picked up",
+    "location": "Hamburg, Germany",
+    "eta": "",
+    "note": "Shipment booked",
+    "shipper": "Sarah Moreland",
+    "receiver": "",
+    "updated": "2026-12-20T12:47:19+00:00",
+    "events": [
+      {
+        "time": "2026-12-20T12:47:19+00:00",
+        "status": "Picked up",
+        "location": "Hamburg, Germany",
+        "note": "Shipment booked"
+      }
+    ]
   }
 ];
