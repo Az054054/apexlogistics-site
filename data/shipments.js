@@ -208,7 +208,7 @@ window.SHIPMENTS = [
     "status": "Picked up",
     "location": "Hamburg, Germany",
     "eta": "",
-    "note": "Shipment booked",
+    "note": "Awaiting payment",
     "shipper": "Sarah Moreland",
     "receiver": "",
     "updated": "2026-12-20T12:47:19+00:00",
@@ -217,7 +217,7 @@ window.SHIPMENTS = [
         "time": "2026-12-20T12:47:19+00:00",
         "status": "Picked up",
         "location": "Hamburg, Germany",
-        "note": "Shipment booked"
+        "note": "Awaiting payment"
       }
     ]
   }
